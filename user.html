@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Tickets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome, <span id="userName"></span>! 🎫</h1>
+        <button onclick="location.href='index.html'">Logout</button>
+    </header>
+    
+    <div class="container">
+        <!-- Check Availability -->
+        <div class="section">
+            <h2>Check Train Availability</h2>
+            <input type="text" id="searchTrain" placeholder="Train Number or Name">
+            <button onclick="searchTrains()">Search Trains</button>
+            <div id="trainResults"></div>
+        </div>
+        
+        <!-- Book Ticket -->
+        <div class="section">
+            <h2>Book Ticket</h2>
+            <input type="text" id="bookTrainNo" placeholder="Train Number">
+            <input type="date" id="travelDate">
+            <button onclick="bookTicket()">Book Now</button>
+            <div id="bookResult"></div>
+        </div>
+        
+        <!-- My Tickets -->
+        <div class="section">
+            <h2>My Tickets</h2>
+            <input type="text" id="searchPNR" placeholder="Enter PNR">
+            <button onclick="searchTicket()">Search Ticket</button>
+            <button onclick="showMyTickets()">Show All</button>
+            <div id="myTickets"></div>
+        </div>
+        
+        <!-- Cancel Ticket -->
+        <div class="section">
+            <h2>Cancel Ticket</h2>
+            <input type="text" id="cancelPNR" placeholder="Enter PNR to Cancel">
+            <button onclick="cancelTicket()" class="danger">Cancel Ticket</button>
+            <div id="cancelResult"></div>
+        </div>
+    </div>
+    
+    <script src="user.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Railway E-Ticketing - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>🚂 Railway E-Ticketing System</h1>
+        
+        <!-- Login Form -->
+        <div class="login-box">
+            <h2>Login</h2>
+            <input type="text" id="loginUsername" placeholder="Username">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <select id="userRole">
+                <option value="passenger">Passenger</option>
+                <option value="admin">Administrator</option>
+            </select>
+            <button onclick="login()">Login</button>
+            <p class="toggle-text">Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+        </div>
+        
+        <!-- Registration Form (Initially Hidden) -->
+        <div class="login-box" id="registerBox" style="display: none;">
+            <h2>Register New Account</h2>
+            <input type="text" id="regUsername" placeholder="Choose Username">
+            <input type="password" id="regPassword" placeholder="Choose Password">
+            <input type="email" id="regEmail" placeholder="Email Address">
+            <input type="text" id="regName" placeholder="Full Name">
+            <input type="text" id="regPhone" placeholder="Phone Number">
+            <select id="regRole">
+                <option value="passenger">Passenger</option>
+            </select>
+            <button onclick="register()">Create Account</button>
+            <p class="toggle-text">Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+        </div>
+        
+        <div class="credentials-box">
+            <h3>Demo Credentials:</h3>
+            <p><strong>Admin:</strong> admin / admin123</p>
+            <p><strong>User:</strong> john / password123</p>
+        </div>
+    </div>
+    
+    <script>
+        // Show registration form
+        function showRegister() {
+            document.querySelector('.login-box').style.display = 'none';
+            document.getElementById('registerBox').style.display = 'block';
+        }
+        
+        // Show login form
+        function showLogin() {
+            document.querySelector('.login-box').style.display = 'block';
+            document.getElementById('registerBox').style.display = 'none';
+        }
+        
+        // Initialize users in localStorage if not exists
+        function initUsers() {
+            if (!localStorage.getItem('users')) {
+                const defaultUsers = [
+                    {
+                        username: 'admin',
+                        password: 'admin123', // In real app, this should be hashed
+                        email: 'admin@railway.com',
+                        name: 'System Administrator',
+                        phone: '0300-1234567',
+                        role: 'admin'
+                    },
+                    {
+                        username: 'john',
+                        password: 'password123',
+                        email: 'john@example.com',
+                        name: 'John Doe',
+                        phone: '0300-7654321',
+                        role: 'passenger'
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(defaultUsers));
+            }
+        }
+        
+        // Login function
+        function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            const role = document.getElementById('userRole').value;
+            
+            initUsers();
+            const users = JSON.parse(localStorage.getItem('users'));
+            const user = users.find(u => u.username === username && u.password === password && u.role === role);
+            
+            if (user) {
+                // Store session
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                // Redirect based on role
+                if (user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'user.html';
+                }
+            } else {
+                alert('Invalid credentials or role mismatch!');
+            }
+        }
+        
+        // Registration function
+        function register() {
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const email = document.getElementById('regEmail').value;
+            const name = document.getElementById('regName').value;
+            const phone = document.getElementById('regPhone').value;
+            const role = document.getElementById('regRole').value;
+            
+            if (!username || !password || !email || !name) {
+                alert('Please fill all required fields!');
+                return;
+            }
+            
+            initUsers();
+            const users = JSON.parse(localStorage.getItem('users'));
+            
+            // Check if username already exists
+            if (users.find(u => u.username === username)) {
+                alert('Username already exists!');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                username: username,
+                password: password, // In real app, hash this!
+                email: email,
+                name: name,
+                phone: phone,
+                role: role,
+                registeredAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            alert('Registration successful! Please login.');
+            showLogin();
+            
+            // Clear form
+            document.getElementById('regUsername').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regName').value = '';
+            document.getElementById('regPhone').value = '';
+        }
+        
+        // Initialize on load
+        initUsers();
+    </script>
+</body>
+</html>
